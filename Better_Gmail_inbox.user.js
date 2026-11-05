@@ -9,8 +9,8 @@
 // @run-at       document-idle
 // @grant        none
 // @noframes
-// @updateURL    https://raw.githubusercontent.com/Miche-Miche-Miche/Better-Gmail-Inbox/main/Better_Gmail_Inbox.user.js
-// @downloadURL  https://raw.githubusercontent.com/Miche-Miche-Miche/Better-Gmail-Inbox/main/Better_Gmail_Inbox.user.js
+// @updateURL    https://raw.githubusercontent.com/Miche-Miche-Miche/Better-Gmail-Inbox/main/Better_Gmail_inbox.user.js
+// @downloadURL  https://raw.githubusercontent.com/Miche-Miche-Miche/Better-Gmail-Inbox/main/Better_Gmail_inbox.user.js
 // ==/UserScript==
 
 /*
@@ -45,7 +45,7 @@ CHANGELOG
         Tampermonkey installs this as a new script; remove the old
         "Gmail Reading Pane Below Inbox" entry. Behaviour is unchanged.
 0.2.1 - Published as Better Gmail inbox: update and download addresses point
-        to Better_Gmail_Inbox.user.js on the repository's main branch.
+        to Better_Gmail_inbox.user.js on the repository's main branch.
 0.2.0 - Read-only print-view preview replaces the embedded second Gmail; the
         pane sits below the main inbox column only; column swap included
         (logic from "Gmail Multiple Inboxes on the Left" 1.0.0).
