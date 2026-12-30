@@ -2,8 +2,8 @@
 
 A [Tampermonkey](https://www.tampermonkey.net/) userscript that gives Gmail terracotta and forest colours, in light and dark.
 
-- **Unread and read** are easy to tell apart: unread rows are lighter, with an amber bar and full colour; read rows are faded.
-- **Sender, subject, preview and date** each have their own colour.
+- **Every state has its own signal:** unread is amber, bold and lighter; the open email has a border; ticked emails are filled brown; read emails are quiet.
+- **Sender, subject, preview and date** each have their own shade.
 - **No photo background:** plain colour instead of the theme picture.
 - **Emails, Compose, menus and Settings** stay on cream, so they are readable in dark mode too.
 

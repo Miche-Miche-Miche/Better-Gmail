@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Better Gmail
 // @namespace    better-gmail
-// @version      0.3.1
+// @version      0.4.0
 // @description  Terracotta and forest colours for Gmail, no photo background. Colours only: reads no email, sends nothing.
 // @homepageURL  https://github.com/Miche-Miche-Miche/Better-Gmail
 // @updateURL    https://raw.githubusercontent.com/Miche-Miche-Miche/Better-Gmail/main/Better_Gmail.user.js
@@ -29,21 +29,23 @@
     'cta': ['#c6712e', '#c6712e'],
     'on-cta': ['#24140b', '#24140b'],
     'surface': ['#faf4ea', '#252c26'],
-    'row-unread': ['#fffdf8', '#3a463c'],
+    'row-unread': ['#ffffff', '#46554a'],
     'row-read': ['#ead9c5', '#1b211c'],
-    'row-hover': ['#ecd6bd', '#374038'],
-    'row-selected': ['#e0c1a5', '#573420'],
+    'row-hover': ['#f3e6d5', '#2d362f'],
+    'row-open': ['#fbf1e4', '#2f3a32'],
+    'open-border': ['#97381a', '#f0e5d6'],
+    'row-ticked': ['#e0c1a5', '#573420'],
     'text': ['#2e1d13', '#f0e5d6'],
     'text-2': ['#6b4a36', '#d4b99c'],
     // Inbox rows: who, what, preview, when
-    'sender': ['#842e13', '#eeb07c'],
-    'subject': ['#24140b', '#fbf3e7'],
-    'preview': ['#664a39', '#c4ae97'],
-    'info': ['#3f4c42', '#b3c0b0'],
+    'sender': ['#842e13', '#ffc890'],
+    'subject': ['#24140b', '#ffffff'],
+    'preview': ['#5f4434', '#dccbb8'],
+    'info': ['#3f4c42', '#cdd7ca'],
     // The same four, faded, for read emails
-    'sender-read': ['#7a4a38', '#bd9474'],
-    'subject-read': ['#57443a', '#c9beb0'],
-    'preview-read': ['#6c584a', '#9c8e7e'],
+    'sender-read': ['#4a3a30', '#cfc4b6'],
+    'subject-read': ['#57443a', '#b8ad9f'],
+    'preview-read': ['#6c584a', '#94877a'],
     'info-read': ['#4d5950', '#8f9b8c'],
     'line': ['#e0c1a5', '#435046'],
     'unread-bar': ['#b24912', '#e08a43'],
@@ -84,25 +86,31 @@
   .nH.bkK > .nH { background-color: var(--bg-surface) !important; color: var(--bg-text) !important; }
   .bkK :is(.Dj, .Dj span, .apb, .aiD, .aiD span, .l6, .l6 span, .ma, .l9):not(.UG *) { color: var(--bg-text-2) !important; }
   tr.zA { background-color: var(--bg-row-unread) !important; box-shadow: inset 0 -1px 0 var(--bg-line) !important; }
-  tr.zA.zE { box-shadow: inset 5px 0 0 var(--bg-unread-bar), inset 0 -1px 0 var(--bg-line) !important; }
+  tr.zA.zE { box-shadow: inset 6px 0 0 var(--bg-unread-bar), inset 0 -1px 0 var(--bg-line) !important; }
   tr.zA.yO { background-color: var(--bg-row-read) !important; }
-  tr.zA:hover { background-color: var(--bg-row-hover) !important; }
-  tr.zA:is(.x7, .aps) { background-color: var(--bg-row-selected) !important; }
+  tr.zA.yO:hover { background-color: var(--bg-row-hover) !important; }
+  /* Open: border all around. Ticked: brown fill. */
+  tr.zA.aps { background-color: var(--bg-row-open) !important; box-shadow: inset 0 0 0 2px var(--bg-open-border) !important; }
+  tr.zA.x7 { background-color: var(--bg-row-ticked) !important; }
   tr.zA :is(.xT, .y6, .xY):not(.at *) { color: var(--bg-text) !important; }
   tr.zA :is(.yW, .yW span) { color: var(--bg-sender) !important; }
   tr.zA :is(.bog, .bog span) { color: var(--bg-subject) !important; }
   tr.zA :is(.y2, .y2 span, .Zt) { color: var(--bg-preview) !important; }
   tr.zA :is(.xW, .xW span) { color: var(--bg-info) !important; }
   tr.zA.zE :is(.xW, .xW span) { color: var(--bg-sender) !important; }
-  /* Read and not hovered or selected: faded */
-  tr.zA.yO:not(.x7, .aps, :hover) {
-    & :is(.yW, .yW span) { color: var(--bg-sender-read) !important; }
-    & :is(.bog, .bog span) { color: var(--bg-subject-read) !important; }
-    & :is(.y2, .y2 span, .Zt) { color: var(--bg-preview-read) !important; }
-    & :is(.xW, .xW span) { color: var(--bg-info-read) !important; }
-    & .at { filter: saturate(.5); }
+  /* Read: neutral, never amber. Faded until hovered, open or ticked. */
+  tr.zA.yO {
+    & :is(.yW, .yW span) { color: var(--bg-subject) !important; }
+    &:not(.x7, .aps, :hover) {
+      & :is(.yW, .yW span) { color: var(--bg-sender-read) !important; }
+      & :is(.bog, .bog span) { color: var(--bg-subject-read) !important; }
+      & :is(.y2, .y2 span, .Zt) { color: var(--bg-preview-read) !important; }
+      & :is(.xW, .xW span) { color: var(--bg-info-read) !important; }
+      & .at { filter: saturate(.4); }
+    }
   }
-  tr.zA.btb .PF::before { background-color: var(--bg-marker) !important; }
+  :root[data-bg-mode=dark] tr.zA.yO:not(.x7, .aps, :hover) .at { filter: saturate(.4) brightness(.75); }
+  tr.zA.btb:not(.aps) .PF::before { background-color: var(--bg-marker) !important; }
 
   /* Gmail's list icons are dark pictures: turn them cream in dark mode */
   :root[data-bg-mode=dark] .bkK :is(.T-Jo, .T-I-J3, .G-asx, .yE, .xL, .aiz, .bqX, .T-KT:not(.T-KT-Jp)):not(.UG *) {
