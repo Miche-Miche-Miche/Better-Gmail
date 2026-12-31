@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Better Gmail
 // @namespace    better-gmail
-// @version      0.4.0
+// @version      0.4.1
 // @description  Terracotta and forest colours for Gmail, no photo background. Colours only: reads no email, sends nothing.
 // @homepageURL  https://github.com/Miche-Miche-Miche/Better-Gmail
 // @updateURL    https://raw.githubusercontent.com/Miche-Miche-Miche/Better-Gmail/main/Better_Gmail.user.js
@@ -116,6 +116,18 @@
   :root[data-bg-mode=dark] .bkK :is(.T-Jo, .T-I-J3, .G-asx, .yE, .xL, .aiz, .bqX, .T-KT:not(.T-KT-Jp)):not(.UG *) {
     filter: brightness(0) invert(.88) sepia(.25);
   }
+
+  /* Search filter chips and the "Advanced search" link */
+  .bkK .HW { background-color: var(--bg-row-unread) !important; border-color: var(--bg-marker) !important; }
+  .bkK .HW, .bkK .HW * { color: var(--bg-text) !important; }
+  .bkK .HW svg { fill: currentColor !important; }
+  .bkK .HW.bws { background-color: var(--bg-active) !important; border-color: var(--bg-active) !important; }
+  .bkK .HW.bws, .bkK .HW.bws * { color: var(--bg-on-frame) !important; }
+  /* "Showing most recent" above search results */
+  .bkK .bzc-Uw-LV-Zr button { background-color: var(--bg-row-unread) !important; }
+  .bkK .bzc-Uw-LV-Zr button, .bkK .bzc-Uw-LV-Zr button * { color: var(--bg-text) !important; }
+  .bkK .bzc-Uw-LV-Zr button svg { fill: currentColor !important; }
+  .bkK .N5, .bkK .N5 * { color: var(--bg-sender) !important; }
 
   /* Settings pages: cream paper in both modes */
   :root[data-bg-view=settings] .nH.bkK > .nH { background-color: var(--bg-paper) !important; color: var(--bg-on-paper) !important; }
